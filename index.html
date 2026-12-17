@@ -1,0 +1,1022 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVARYX — We Engineer Digital Experiences Beyond Limits</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#05070D',
+        'on-background': '#FFFFFF',
+        'surface': '#05070D',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#030509',
+        'surface-container-low': '#0B0F1A',
+        'surface-container': '#101626',
+        'surface-container-high': '#172036',
+        'surface-container-highest': '#1E2945',
+        'on-surface-variant': '#C2C6D7',
+        'outline': '#8C90A0',
+        'outline-variant': '#26314D',
+        'electric-blue': '#2E7CFF',
+        'on-electric-blue': '#05070D',
+        'cyan-glow': '#00D4FF',
+        'on-cyan-glow': '#05070D',
+        'primary': '#2E7CFF',
+        'on-primary': '#05070D',
+        'primary-container': '#00429A',
+        'on-primary-container': '#EDF0FF',
+        'secondary': '#00D4FF',
+        'on-secondary': '#05070D',
+        'secondary-container': '#003642',
+        'on-secondary-container': '#B4EBFF',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'success': '#34D399',
+        'on-success': '#05070D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section': '80px',
+        'section-lg': '112px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'card-hover': '240ms',
+        'surface-enter': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Hero animated architectural grid & mesh */
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(46, 124, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 212, 255, 0.07) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+    }
+
+    @keyframes meshDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+      50% { transform: translate3d(2%, -2%, 0) scale(1.04); opacity: 0.75; }
+    }
+
+    .hero-mesh {
+      background:
+        radial-gradient(circle at 22% 28%, rgba(46, 124, 255, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 78% 35%, rgba(0, 212, 255, 0.16) 0%, transparent 45%);
+      animation: meshDrift 14s ease-in-out infinite;
+    }
+
+    @keyframes loaderBar {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .loader-progress {
+      transform-origin: left center;
+      animation: loaderBar 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-mesh, .loader-progress { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-cyan-glow selection:text-background">
+
+  <!-- Minimal Loading Screen Concept -->
+  <div id="novaryx-loader" aria-hidden="true" class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-gutter-lg bg-background transition-opacity duration-surface-enter ease-surface-enter pointer-events-none opacity-0" hidden>
+    <div class="flex items-center gap-gutter-md">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="novaryx-loader-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2E7CFF"></stop>
+            <stop offset="100%" stop-color="#00D4FF"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="1.5" y="1.5" width="37" height="37" rx="9" stroke="url(#novaryx-loader-grad)" stroke-width="1.5" fill="#0B0F1A"></rect>
+        <path d="M11 29V11L29 29V11" stroke="url(#novaryx-loader-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span class="font-display text-headline-md tracking-wider text-on-surface">NOVARYX</span>
+    </div>
+    <div class="w-48 h-0.5 rounded-full bg-surface-container-high overflow-hidden">
+      <div class="loader-progress w-full h-full bg-gradient-to-r from-electric-blue to-cyan-glow"></div>
+    </div>
+  </div>
+
+  <!-- 1. Sticky Glass Navbar -->
+  <header class="sticky top-0 z-40 w-full bg-background/80 backdrop-blur-xl border-b border-outline-variant/70">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+      <!-- Brand Wordmark + Geometric N -->
+      <a href="#home" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow rounded-sm">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="novaryx-logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2E7CFF"></stop>
+              <stop offset="100%" stop-color="#00D4FF"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="37" height="37" rx="9" stroke="url(#novaryx-logo-grad)" stroke-width="1.5" fill="#0B0F1A"></rect>
+          <path d="M11 29V11L29 29V11" stroke="url(#novaryx-logo-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-display text-title-lg tracking-wider text-on-surface">NOVARYX</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xl">
+        <a href="#home" class="font-headline text-label-lg text-on-surface hover:text-cyan-glow transition-colors duration-state-change">Home</a>
+        <a href="#about" class="font-headline text-label-lg text-on-surface-variant hover:text-cyan-glow transition-colors duration-state-change">About</a>
+        <a href="#services" class="font-headline text-label-lg text-on-surface-variant hover:text-cyan-glow transition-colors duration-state-change">Services</a>
+        <a href="#portfolio" class="font-headline text-label-lg text-on-surface-variant hover:text-cyan-glow transition-colors duration-state-change">Portfolio</a>
+        <a href="#process" class="font-headline text-label-lg text-on-surface-variant hover:text-cyan-glow transition-colors duration-state-change">Process</a>
+        <a href="#contact" class="font-headline text-label-lg text-on-surface-variant hover:text-cyan-glow transition-colors duration-state-change">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-gradient-to-r from-electric-blue to-cyan-glow text-on-electric-blue font-headline text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+          <span data-design-text-token="label-lg">Start a Project</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container/70 backdrop-blur-md border border-outline-variant text-on-surface transition-colors duration-state-change hover:border-cyan-glow hover:text-cyan-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="lg:hidden border-t border-outline-variant/60 bg-surface-container-low/95 backdrop-blur-xl px-gutter-md py-gutter-lg" hidden>
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-md">
+        <a href="#home" class="mobile-nav-link font-headline text-title-lg text-on-surface hover:text-cyan-glow py-1">Home</a>
+        <a href="#about" class="mobile-nav-link font-headline text-title-lg text-on-surface-variant hover:text-cyan-glow py-1">About</a>
+        <a href="#services" class="mobile-nav-link font-headline text-title-lg text-on-surface-variant hover:text-cyan-glow py-1">Services</a>
+        <a href="#portfolio" class="mobile-nav-link font-headline text-title-lg text-on-surface-variant hover:text-cyan-glow py-1">Portfolio</a>
+        <a href="#process" class="mobile-nav-link font-headline text-title-lg text-on-surface-variant hover:text-cyan-glow py-1">Process</a>
+        <a href="#contact" class="mobile-nav-link font-headline text-title-lg text-on-surface-variant hover:text-cyan-glow py-1">Contact</a>
+        <a href="#contact" class="mobile-nav-link mt-gutter-sm inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-gradient-to-r from-electric-blue to-cyan-glow text-on-electric-blue font-headline text-label-lg">
+          <span data-design-text-token="label-lg">Start a Project</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- 2. Hero Section -->
+    <section id="home" class="relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28 border-b border-outline-variant/40">
+      <div class="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <div class="hero-mesh absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center">
+          <!-- Hero Copy -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="inline-flex self-start items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-surface-container/80 backdrop-blur-md border border-outline-variant">
+              <span class="w-2 h-2 rounded-full bg-cyan-glow" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-cyan-glow uppercase">DIGITAL STUDIO — EST. 2026</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile sm:text-display-lg lg:text-display-xl text-on-surface text-balance">We Build Digital Experiences Beyond Limits</h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              We engineer digital experiences beyond limits. NOVARYX is a futuristic digital studio crafting custom websites, iconic brand identities, and AI-powered digital products for ambitious businesses.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#contact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-gradient-to-r from-electric-blue to-cyan-glow text-on-electric-blue font-headline text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+                <span data-design-text-token="label-lg">Start Your Project</span>
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#portfolio" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-surface-container/70 backdrop-blur-md border border-outline-variant text-on-surface font-headline text-label-lg transition-colors duration-state-change ease-state-change hover:border-cyan-glow hover:bg-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+                <span data-design-text-token="label-lg">View Our Work</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Futuristic 3D/Glass Visual -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-xl p-gutter-sm bg-surface-container/50 backdrop-blur-md border border-outline-variant">
+              <div class="overflow-hidden rounded-lg aspect-square bg-surface-container-lowest">
+                <img src="images/image_1.png" alt="NOVARYX futuristic 3D refractive glass geometric sculpture" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter hover:scale-105">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="mt-12 lg:mt-16 flex justify-center">
+          <a href="#trusted-by" class="inline-flex items-center gap-gutter-sm text-on-surface-variant hover:text-cyan-glow transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow rounded-full px-gutter-md py-1">
+            <span class="font-label text-label-sm uppercase">Scroll to explore</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">keyboard_arrow_down</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Trusted-by Strip (Neutral placeholder wordmarks only) -->
+    <section id="trusted-by" class="py-12 bg-surface-container-low/60 border-b border-outline-variant/50">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-gutter-lg items-center">
+        <p class="font-label text-label-sm text-outline uppercase text-center">Trusted by ambitious product &amp; technology teams</p>
+        <div class="w-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-lg items-center justify-items-center">
+          <span class="font-headline text-title-lg tracking-widest text-on-surface-variant/80 hover:text-on-surface transition-colors duration-state-change">AETHER LABS</span>
+          <span class="font-headline text-title-lg tracking-widest text-on-surface-variant/80 hover:text-on-surface transition-colors duration-state-change">KINETIC</span>
+          <span class="font-headline text-title-lg tracking-widest text-on-surface-variant/80 hover:text-on-surface transition-colors duration-state-change">VELOX</span>
+          <span class="font-headline text-title-lg tracking-widest text-on-surface-variant/80 hover:text-on-surface transition-colors duration-state-change">SOLARIS</span>
+          <span class="font-headline text-title-lg tracking-widest text-on-surface-variant/80 hover:text-on-surface transition-colors duration-state-change">VERTEX</span>
+          <span class="font-headline text-title-lg tracking-widest text-on-surface-variant/80 hover:text-on-surface transition-colors duration-state-change">ORBITAL AI</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. About Section -->
+    <section id="about" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-cyan-glow uppercase">About NOVARYX</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Built for teams that refuse generic digital templates.
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+              We unite strategic brand architecture, high-craft UI/UX design, and production engineering under one studio roof—turning complex business ambitions into fast, memorable digital products.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-electric-blue/60">
+            <div class="w-11 h-11 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-cyan-glow">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">rocket_launch</span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Mission</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              To engineer high-performing websites, brand systems, and AI-powered applications that give ambitious companies an unmistakable edge.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-electric-blue/60">
+            <div class="w-11 h-11 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-cyan-glow">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">visibility</span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Vision</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              A digital landscape where every ambitious business operates with custom-built clarity, intelligent automation, and architectural craft.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-electric-blue/60">
+            <div class="w-11 h-11 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-cyan-glow">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span>
+            </div>
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Values</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Radical transparency, obsessive attention to detail, measurable performance, and direct partnership from first sketch to launch.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Services Section (6 Cards) -->
+    <section id="services" class="py-20 lg:py-28 bg-surface-container-low/40 border-y border-outline-variant/40">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-12">
+        <div class="max-w-2xl flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md text-cyan-glow uppercase">Capabilities</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-display-lg text-on-surface text-balance">
+            End-to-end digital services engineered for growth.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Service 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-all duration-card-hover hover:border-cyan-glow/60 hover:-translate-y-0.5">
+            <div class="w-11 h-11 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-cyan-glow">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">code</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Web Design &amp; Development</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Custom, responsive websites and web applications built with clean architecture, rapid load times, and crisp interaction design.
+            </p>
+          </article>
+
+          <!-- Service 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-all duration-card-hover hover:border-cyan-glow/60 hover:-translate-y-0.5">
+            <div class="w-11 h-11 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-cyan-glow">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diamond</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Brand Identity &amp; Logo Design</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Distinctive geometric marks, visual languages, typography systems, and brand guidelines designed to command category authority.
+            </p>
+          </article>
+
+          <!-- Service 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-all duration-card-hover hover:border-cyan-glow/60 hover:-translate-y-0.5">
+            <div class="w-11 h-11 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-cyan-glow">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">layers</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">UI/UX Design</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              User-centered product interfaces, interactive prototypes, and scalable design systems that turn complex workflows into intuitive experiences.
+            </p>
+          </article>
+
+          <!-- Service 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-all duration-card-hover hover:border-cyan-glow/60 hover:-translate-y-0.5">
+            <div class="w-11 h-11 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-cyan-glow">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smart_toy</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">AI Solutions &amp; Automation</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Custom AI agents, intelligent customer workflows, and LLM-powered product features tailored to automate operations and scale output.
+            </p>
+          </article>
+
+          <!-- Service 5 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-all duration-card-hover hover:border-cyan-glow/60 hover:-translate-y-0.5">
+            <div class="w-11 h-11 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-cyan-glow">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shopping_bag</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">E-commerce Experiences</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              High-converting digital storefronts with frictionless checkout flows, rich product storytelling, and seamless inventory integrations.
+            </p>
+          </article>
+
+          <!-- Service 6 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-all duration-card-hover hover:border-cyan-glow/60 hover:-translate-y-0.5">
+            <div class="w-11 h-11 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center text-cyan-glow">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">trending_up</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">SEO &amp; Growth</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Technical SEO foundations, Core Web Vitals optimization, and conversion architecture built to compound organic visibility.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Portfolio Section (4 Large Showcase Cards with Hover Zoom) -->
+    <section id="portfolio" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="max-w-2xl flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-cyan-glow uppercase">Selected Work</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Flagship digital products crafted for modern leaders.
+            </h2>
+          </div>
+          <a href="#contact" class="font-headline text-label-lg text-cyan-glow hover:text-on-surface transition-colors duration-state-change inline-flex items-center gap-gutter-xs">
+            <span>Discuss a similar build</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+          <!-- Project 1 -->
+          <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col overflow-hidden rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-cyan-glow/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div class="overflow-hidden aspect-video bg-surface-container-high">
+              <img src="images/image_2.png" alt="FinTech Platform dashboard showcase" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+            </div>
+            <div class="p-gutter-xl flex flex-col gap-gutter-sm">
+              <span class="self-start px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-cyan-glow uppercase" data-design-text-token="label-sm">FinTech Platform</span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Institutional Liquidity &amp; Treasury OS</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                End-to-end brand identity and real-time analytics interface engineered for multi-currency capital management.
+              </p>
+            </div>
+          </a>
+
+          <!-- Project 2 -->
+          <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col overflow-hidden rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-cyan-glow/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div class="overflow-hidden aspect-video bg-surface-container-high">
+              <img src="images/image_3.png" alt="E-commerce Experience hardware storefront showcase" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+            </div>
+            <div class="p-gutter-xl flex flex-col gap-gutter-sm">
+              <span class="self-start px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-cyan-glow uppercase" data-design-text-token="label-sm">E-commerce Experience</span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Next-Gen Audio Hardware Flagship</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Bespoke headless storefront featuring interactive product storytelling and a streamlined global checkout flow.
+              </p>
+            </div>
+          </a>
+
+          <!-- Project 3 -->
+          <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col overflow-hidden rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-cyan-glow/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div class="overflow-hidden aspect-video bg-surface-container-high">
+              <img src="images/image_4.png" alt="Real Estate Portal luxury architecture showcase" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+            </div>
+            <div class="p-gutter-xl flex flex-col gap-gutter-sm">
+              <span class="self-start px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-cyan-glow uppercase" data-design-text-token="label-sm">Real Estate Portal</span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Architectural Property Discovery</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                High-resolution property search platform with AI-assisted neighborhood matching and private viewing scheduling.
+              </p>
+            </div>
+          </a>
+
+          <!-- Project 4 -->
+          <a href="#contact" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col overflow-hidden rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-cyan-glow/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div class="overflow-hidden aspect-video bg-surface-container-high">
+              <img src="images/image_5.png" alt="Restaurant Website culinary studio showcase" class="w-full h-full object-cover transition-transform duration-surface-enter ease-surface-enter group-hover:scale-105">
+            </div>
+            <div class="p-gutter-xl flex flex-col gap-gutter-sm">
+              <span class="self-start px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label text-label-sm text-cyan-glow uppercase" data-design-text-token="label-sm">Restaurant Website</span>
+              <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Modern Culinary &amp; Reservation Suite</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Editorial hospitality web experience integrating seasonal tasting menus with instant table booking.
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Process Section (4 Steps) -->
+    <section id="process" class="py-20 lg:py-28 bg-surface-container-low/40 border-y border-outline-variant/40">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-12">
+        <div class="max-w-2xl flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md text-cyan-glow uppercase">How We Work</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-display-lg text-on-surface text-balance">
+            A disciplined four-stage studio workflow.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-electric-blue/60">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-cyan-glow uppercase">Step 1</span>
+              <span class="material-symbols-outlined text-title-lg text-electric-blue" aria-hidden="true">explore</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface">Discover</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              We audit your market, goals, and technical requirements to define a sharp product roadmap.
+            </p>
+          </article>
+
+          <article class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-electric-blue/60">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-cyan-glow uppercase">Step 2</span>
+              <span class="material-symbols-outlined text-title-lg text-electric-blue" aria-hidden="true">draw</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface">Design</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              We craft the visual identity, interactive wireframes, and high-fidelity UI system for your approval.
+            </p>
+          </article>
+
+          <article class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-electric-blue/60">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-cyan-glow uppercase">Step 3</span>
+              <span class="material-symbols-outlined text-title-lg text-electric-blue" aria-hidden="true">terminal</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface">Develop</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              We engineer responsive frontends, AI integrations, and clean backend architecture with rigorous QA.
+            </p>
+          </article>
+
+          <article class="h-full flex flex-col gap-gutter-md p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-electric-blue/60">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-cyan-glow uppercase">Step 4</span>
+              <span class="material-symbols-outlined text-title-lg text-electric-blue" aria-hidden="true">bolt</span>
+            </div>
+            <h3 class="font-headline text-title-lg text-on-surface">Launch &amp; Grow</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              We deploy with technical SEO, analytics, and ongoing iteration so your product scales smoothly.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Why Choose NOVARYX (Honest Strengths, No Fake Stats) -->
+    <section id="why-novaryx" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-cyan-glow uppercase">Why Choose NOVARYX</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Built on craft, speed, and direct accountability.
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+              We skip agency bloat and inflated vanity metrics. Every engagement is led directly by senior designers and engineers committed to shipping real business value.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="h-full flex flex-col gap-gutter-sm p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-cyan-glow/60">
+              <span class="material-symbols-outlined text-headline-md text-cyan-glow" aria-hidden="true">workspaces</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Design + Development under one roof</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Zero handoff friction—the same team shaping your brand and UI builds the production code.
+              </p>
+            </article>
+
+            <article class="h-full flex flex-col gap-gutter-sm p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-cyan-glow/60">
+              <span class="material-symbols-outlined text-headline-md text-cyan-glow" aria-hidden="true">devices</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Mobile-first responsive builds</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Every layout is engineered to feel native and crisp across phones, tablets, and ultra-wide desktops.
+              </p>
+            </article>
+
+            <article class="h-full flex flex-col gap-gutter-sm p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-cyan-glow/60">
+              <span class="material-symbols-outlined text-headline-md text-cyan-glow" aria-hidden="true">speed</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Fast turnaround</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Focused sprint cycles and weekly milestones keep momentum high without sacrificing quality.
+              </p>
+            </article>
+
+            <article class="h-full flex flex-col gap-gutter-sm p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-cyan-glow/60">
+              <span class="material-symbols-outlined text-headline-md text-cyan-glow" aria-hidden="true">forum</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Direct communication, no middlemen</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Work directly with the builders designing your product—clear updates, honest timelines, zero telephone game.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Testimonials (Sample Layout with "Client Name" Placeholders) -->
+    <section id="testimonials" class="py-20 lg:py-28 bg-surface-container-low/40 border-y border-outline-variant/40">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-12">
+        <div class="max-w-2xl flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md text-cyan-glow uppercase">Client Perspectives</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Built to earn lasting partnerships.
+          </h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Sample review layout — ready for verified client testimonials as launches go live.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-cyan-glow" aria-hidden="true">format_quote</span>
+              <p class="font-body text-body-md text-on-surface text-pretty">
+                “Placeholder for client feedback highlighting brand clarity, engineering speed, and measurable launch impact.”
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-outline-variant/60 flex flex-col gap-1">
+              <span class="font-headline text-label-lg text-on-surface">Client Name</span>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Founder, FinTech Venture</span>
+            </div>
+          </article>
+
+          <article class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-cyan-glow" aria-hidden="true">format_quote</span>
+              <p class="font-body text-body-md text-on-surface text-pretty">
+                “Placeholder for client feedback on responsive UI/UX craft, AI workflow integration, and direct studio collaboration.”
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-outline-variant/60 flex flex-col gap-1">
+              <span class="font-headline text-label-lg text-on-surface">Client Name</span>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Product Director, SaaS Platform</span>
+            </div>
+          </article>
+
+          <article class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-md text-cyan-glow" aria-hidden="true">format_quote</span>
+              <p class="font-body text-body-md text-on-surface text-pretty">
+                “Placeholder for client feedback detailing e-commerce conversion improvements and seamless technical execution.”
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-outline-variant/60 flex flex-col gap-1">
+              <span class="font-headline text-label-lg text-on-surface">Client Name</span>
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Managing Partner, Commerce Brand</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Pricing Teaser (3 Tiers in USD, Growth Highlighted) -->
+    <section id="pricing" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-12">
+        <div class="max-w-2xl flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md text-cyan-glow uppercase">Investment</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Transparent starting tiers in USD.
+          </h2>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Every project is scoped to your exact goals. Use these starting points to gauge fit before we prepare a tailored proposal.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Starter -->
+          <article class="h-full flex flex-col justify-between gap-gutter-xl p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-electric-blue/60">
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-md text-on-surface">Starter</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">For early-stage ventures needing a sharp launch presence.</p>
+              </div>
+              <div class="flex items-baseline gap-gutter-sm tabular-nums">
+                <span class="font-body text-body-sm text-on-surface-variant">From</span>
+                <span class="font-display text-headline-lg text-on-surface">$2,500 USD</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg text-cyan-glow" aria-hidden="true">check_circle</span><span>Custom responsive landing page</span></li>
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg text-cyan-glow" aria-hidden="true">check_circle</span><span>Core brand typography &amp; palette</span></li>
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg text-cyan-glow" aria-hidden="true">check_circle</span><span>Technical SEO &amp; speed setup</span></li>
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg text-cyan-glow" aria-hidden="true">check_circle</span><span>2-week sprint delivery</span></li>
+              </ul>
+            </div>
+            <a href="#contact" class="w-full inline-flex items-center justify-center py-3 px-gutter-lg rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-headline text-label-lg transition-colors duration-state-change hover:border-cyan-glow">
+              <span>Choose Starter</span>
+            </a>
+          </article>
+
+          <!-- Growth (Highlighted) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-xl p-gutter-xl rounded-lg bg-surface-container/90 backdrop-blur-md border border-cyan-glow/70 transition-transform duration-card-hover hover:-translate-y-0.5">
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="self-start px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm uppercase" data-design-text-token="label-sm">Most Popular</span>
+                <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Growth</h3>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">For scaling businesses launching a complete digital flagship.</p>
+              </div>
+              <div class="flex items-baseline gap-gutter-sm tabular-nums">
+                <span class="font-body text-body-sm text-on-surface-variant">From</span>
+                <span class="font-display text-headline-lg text-on-surface">$5,800 USD</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg text-cyan-glow" aria-hidden="true">check_circle</span><span>Multi-page custom website or storefront</span></li>
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg text-cyan-glow" aria-hidden="true">check_circle</span><span>Full brand identity &amp; logo system</span></li>
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg text-cyan-glow" aria-hidden="true">check_circle</span><span>CMS &amp; AI lead workflow integration</span></li>
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg text-cyan-glow" aria-hidden="true">check_circle</span><span>Priority direct Slack/email channel</span></li>
+              </ul>
+            </div>
+            <a href="#contact" class="w-full inline-flex items-center justify-center py-3 px-gutter-lg rounded-full bg-gradient-to-r from-electric-blue to-cyan-glow text-on-electric-blue font-headline text-label-lg transition-transform duration-state-change hover:brightness-110">
+              <span data-design-text-token="label-lg">Start Growth Project</span>
+            </a>
+          </article>
+
+          <!-- Premium -->
+          <article class="h-full flex flex-col justify-between gap-gutter-xl p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-card-hover hover:border-electric-blue/60">
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-md text-on-surface">Premium</h3>
+                <p class="font-body text-body-sm text-on-surface-variant">For ambitious products requiring bespoke AI and full-stack engineering.</p>
+              </div>
+              <div class="flex items-baseline gap-gutter-sm tabular-nums">
+                <span class="font-body text-body-sm text-on-surface-variant">From</span>
+                <span class="font-display text-headline-lg text-on-surface">$12,000 USD</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-on-surface-variant">
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg text-cyan-glow" aria-hidden="true">check_circle</span><span>Custom web app &amp; product UI/UX</span></li>
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg text-cyan-glow" aria-hidden="true">check_circle</span><span>Bespoke AI agents &amp; automation</span></li>
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg text-cyan-glow" aria-hidden="true">check_circle</span><span>Complete design system &amp; component kit</span></li>
+                <li class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-lg text-cyan-glow" aria-hidden="true">check_circle</span><span>Dedicated post-launch growth support</span></li>
+              </ul>
+            </div>
+            <a href="#contact" class="w-full inline-flex items-center justify-center py-3 px-gutter-lg rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-headline text-label-lg transition-colors duration-state-change hover:border-cyan-glow">
+              <span>Request Custom Scope</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ Section (4 Expandable Rows) -->
+    <section id="faq" class="py-20 lg:py-28 bg-surface-container-low/40 border-y border-outline-variant/40">
+      <div class="max-w-4xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-12">
+        <div class="flex flex-col gap-gutter-md text-center items-center">
+          <span class="font-label text-label-md text-cyan-glow uppercase">FAQ</span>
+          <h2 class="font-headline text-headline-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Common questions answered.
+          </h2>
+        </div>
+
+        <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-md">
+          <details name="faq-group" open class="group rounded-md bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-state-change hover:border-electric-blue/50 open:border-cyan-glow/60">
+            <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none font-headline text-title-lg text-on-surface rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+              <span data-design-text-token="title-lg">How long does a typical NOVARYX project take?</span>
+              <span class="material-symbols-outlined text-cyan-glow transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant/50">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Starter websites launch in 2 to 3 weeks. Full Growth brand and web builds typically take 4 to 6 weeks, while custom AI-powered platforms run 6 to 10 weeks depending on integrations.
+              </p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group rounded-md bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-state-change hover:border-electric-blue/50 open:border-cyan-glow/60">
+            <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none font-headline text-title-lg text-on-surface rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+              <span data-design-text-token="title-lg">Do we own 100% of the code, brand assets, and designs?</span>
+              <span class="material-symbols-outlined text-cyan-glow transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant/50">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Yes. Upon final milestone completion, you receive full ownership of all source code repositories, design files, brand marks, and documentation with zero lock-in.
+              </p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group rounded-md bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-state-change hover:border-electric-blue/50 open:border-cyan-glow/60">
+            <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none font-headline text-title-lg text-on-surface rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+              <span data-design-text-token="title-lg">How do payments and milestones work?</span>
+              <span class="material-symbols-outlined text-cyan-glow transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant/50">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                All engagements are billed in USD, typically structured as 50% upfront to reserve studio capacity and 50% upon final launch approval—or split into three milestones for larger builds.
+              </p>
+            </div>
+          </details>
+
+          <details name="faq-group" class="group rounded-md bg-surface-container/60 backdrop-blur-md border border-outline-variant transition-colors duration-state-change hover:border-electric-blue/50 open:border-cyan-glow/60">
+            <summary class="flex items-center justify-between gap-gutter-md p-gutter-lg cursor-pointer list-none font-headline text-title-lg text-on-surface rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+              <span data-design-text-token="title-lg">Can you integrate AI automation into our existing website?</span>
+              <span class="material-symbols-outlined text-cyan-glow transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline-variant/50">
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Absolutely. We build custom AI assistants, automated lead qualification flows, and internal workflow tools that connect cleanly to your existing stack.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Contact Section -->
+    <section id="contact" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left Info -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <span class="font-label text-label-md text-cyan-glow uppercase">Start a Project</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-display-lg text-on-surface text-balance">
+              Let’s engineer something extraordinary.
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Share your goals, timeline, and budget below. You will hear directly from a studio lead within one business day.
+            </p>
+
+            <div class="flex flex-col gap-gutter-md pt-gutter-sm">
+              <a href="mailto:hello@novaryx.com" class="inline-flex items-center gap-gutter-md p-gutter-md rounded-md bg-surface-container/60 border border-outline-variant hover:border-cyan-glow transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md text-cyan-glow" aria-hidden="true">mail</span>
+                <div class="flex flex-col">
+                  <span class="font-label text-label-sm text-outline uppercase">Direct Email</span>
+                  <span class="font-headline text-title-lg text-on-surface">hello@novaryx.com</span>
+                </div>
+              </a>
+
+              <div class="flex items-center gap-gutter-md pt-gutter-xs">
+                <a href="#contact" aria-label="NOVARYX on X" class="w-11 h-11 rounded-full bg-surface-container/70 border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-cyan-glow hover:border-cyan-glow transition-colors duration-state-change">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+                </a>
+                <a href="#contact" aria-label="NOVARYX on LinkedIn" class="w-11 h-11 rounded-full bg-surface-container/70 border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-cyan-glow hover:border-cyan-glow transition-colors duration-state-change">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+                </a>
+                <a href="#contact" aria-label="NOVARYX on GitHub" class="w-11 h-11 rounded-full bg-surface-container/70 border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-cyan-glow hover:border-cyan-glow transition-colors duration-state-change">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="lg:col-span-7 p-gutter-xl rounded-lg bg-surface-container/60 backdrop-blur-md border border-outline-variant">
+            <form id="contact-form" class="flex flex-col gap-gutter-lg">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Name</span>
+                  <input type="text" name="name" required placeholder="Alex Mercer" class="w-full px-gutter-md py-3 rounded-md bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline font-body text-body-md transition-colors duration-state-change focus:outline-none focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow">
+                </label>
+
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Email</span>
+                  <div class="relative flex items-center">
+                    <span class="material-symbols-outlined absolute left-4 text-outline text-title-lg pointer-events-none" aria-hidden="true">mail</span>
+                    <input type="email" name="email" required placeholder="you@company.com" inputmode="email" class="w-full pl-12 pr-gutter-md py-3 rounded-md bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline font-body text-body-md transition-colors duration-state-change focus:outline-none focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow">
+                  </div>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <label class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">Project Type</span>
+                  <select name="project_type" class="w-full px-gutter-md py-3 rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md transition-colors duration-state-change focus:outline-none focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow">
+                    <option value="Web Design &amp; Development">Web Design &amp; Development</option>
+                    <option value="Brand Identity &amp; Logo">Brand Identity &amp; Logo</option>
+                    <option value="UI/UX Product Design">UI/UX Product Design</option>
+                    <option value="AI Solutions &amp; Automation">AI Solutions &amp; Automation</option>
+                    <option value="E-commerce Experience">E-commerce Experience</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase">Budget (USD)</span>
+                  <select name="budget" class="w-full px-gutter-md py-3 rounded-md bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md transition-colors duration-state-change focus:outline-none focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow">
+                    <option value="$2,500 – $5,000 USD">$2,500 – $5,000 USD</option>
+                    <option value="$5,000 – $12,000 USD">$5,000 – $12,000 USD</option>
+                    <option value="$12,000 – $25,000 USD">$12,000 – $25,000 USD</option>
+                    <option value="$25,000+ USD">$25,000+ USD</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-on-surface-variant uppercase">Project Details</span>
+                <textarea name="message" rows="4" required placeholder="Tell us about your business, goals, and ideal launch timeline..." class="w-full px-gutter-md py-3 rounded-md bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline font-body text-body-md transition-colors duration-state-change focus:outline-none focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow"></textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-gradient-to-r from-electric-blue to-cyan-glow text-on-electric-blue font-headline text-label-lg transition-transform duration-state-change hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+                  <span data-design-text-token="label-lg">Send Project Inquiry</span>
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+                </button>
+                <p id="form-status" role="status" class="font-body text-body-sm text-success" hidden>
+                  Inquiry received. We will respond to your email within one business day.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 13. Footer -->
+  <footer class="bg-surface-container-lowest border-t border-outline-variant/60 py-16">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col gap-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <!-- Brand Column -->
+        <div class="md:col-span-5 flex flex-col gap-gutter-md">
+          <a href="#home" class="flex items-center gap-3 self-start">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="novaryx-footer-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2E7CFF"></stop>
+                  <stop offset="100%" stop-color="#00D4FF"></stop>
+                </linearGradient>
+              </defs>
+              <rect x="1.5" y="1.5" width="37" height="37" rx="9" stroke="url(#novaryx-footer-grad)" stroke-width="1.5" fill="#0B0F1A"></rect>
+              <path d="M11 29V11L29 29V11" stroke="url(#novaryx-footer-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="font-display text-title-lg tracking-wider text-on-surface">NOVARYX</span>
+          </a>
+          <p class="font-body text-body-md text-on-surface-variant max-w-sm">
+            We engineer digital experiences beyond limits.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-cyan-glow uppercase mb-1">Navigation</span>
+          <a href="#home" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Home</a>
+          <a href="#about" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">About</a>
+          <a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Services</a>
+          <a href="#portfolio" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Portfolio</a>
+          <a href="#process" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Process</a>
+          <a href="#contact" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Contact</a>
+        </div>
+
+        <!-- Services Links -->
+        <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-cyan-glow uppercase mb-1">Services</span>
+          <a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Web Design &amp; Development</a>
+          <a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">Brand Identity &amp; Logo Design</a>
+          <a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">UI/UX Design</a>
+          <a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">AI Solutions &amp; Automation</a>
+          <a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">E-commerce Experiences</a>
+          <a href="#services" class="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">SEO &amp; Growth</a>
+        </div>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant/50 flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-on-surface-variant">© 2026 NOVARYX. All rights reserved.</p>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="mailto:hello@novaryx.com" class="font-body text-body-sm text-on-surface-variant hover:text-cyan-glow transition-colors">hello@novaryx.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Mobile navigation toggle
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var menuIcon = document.getElementById('mobile-menu-icon');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+            if (menuIcon) menuIcon.textContent = 'close';
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            if (menuIcon) menuIcon.textContent = 'menu';
+          }
+        });
+        var links = mobileMenu.querySelectorAll('.mobile-nav-link');
+        for (var i = 0; i < links.length; i++) {
+          links[i].addEventListener('click', function () {
+            mobileMenu.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            if (menuIcon) menuIcon.textContent = 'menu';
+          });
+        }
+      }
+
+      // Contact form submission feedback
+      var form = document.getElementById('contact-form');
+      var status = document.getElementById('form-status');
+      if (form && status) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          status.removeAttribute('hidden');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
